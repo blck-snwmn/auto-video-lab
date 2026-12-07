@@ -5,5 +5,14 @@
   ],
   "lockFileMaintenance": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "pyproject.toml pins av<19 because faster-whisper 1.2.1 breaks on PyAV 19. Remind to drop that pin when faster-whisper is updated.",
+      "matchPackageNames": ["faster-whisper"],
+      "prBodyNotes": [
+        "⚠️ pyproject.toml の `[tool.uv] constraint-dependencies` にある `av<19` は、faster-whisper 1.2.1 が PyAV 19 で動かないための一時的な固定です。この更新で faster-whisper が `metadata_errors` を PyAV 19 で渡さなくなっていれば、同じPRで `av<19` を外して `uv lock` し直してください。"
+      ]
+    }
+  ]
 }

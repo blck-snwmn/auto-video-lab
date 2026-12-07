@@ -14,3 +14,7 @@ dependencies = [
 
 [tool.uv]
 exclude-newer = "7 days"
+# faster-whisper 1.2.1 passes av.open(metadata_errors=...), which PyAV 19 removed,
+# so audio decoding fails with TypeError on av>=19. The fix is on faster-whisper's
+# main branch but not released yet. Remove this once faster-whisper > 1.2.1 is used.
+constraint-dependencies = ["av<19"]
