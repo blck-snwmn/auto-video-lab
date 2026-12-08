@@ -9,7 +9,7 @@ dependencies = [
     "openai==2.54.0",
     "python-dotenv==1.2.4",
     "scenedetect[opencv]==0.7.3",
-    "silero-vad==6.2.3",
+    "silero-vad==6.3",
 ]
 
 [tool.uv]
