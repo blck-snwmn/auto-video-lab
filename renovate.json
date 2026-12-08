@@ -13,6 +13,12 @@
       "prBodyNotes": [
         "⚠️ pyproject.toml の `[tool.uv] constraint-dependencies` にある `av<19` は、faster-whisper 1.2.1 が PyAV 19 で動かないための一時的な固定です。この更新で faster-whisper が `metadata_errors` を PyAV 19 で渡さなくなっていれば、同じPRで `av<19` を外して `uv lock` し直してください。"
       ]
+    },
+    {
+      "description": "Hold Python below 3.15: onnxruntime (used by faster-whisper) has no cp315 wheel yet, so uv sync fails on 3.15. Remove this rule once onnxruntime publishes cp315 wheels.",
+      "matchManagers": ["pyenv"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.15"
     }
   ]
 }
