@@ -8,7 +8,7 @@ dependencies = [
     "faster-whisper==1.2.1",
     "openai==3.65.0",
     "python-dotenv==1.2.4",
-    "scenedetect[opencv]==0.7.3",
+    "scenedetect[opencv]==0.7.4",
     "silero-vad==6.3",
 ]
 
